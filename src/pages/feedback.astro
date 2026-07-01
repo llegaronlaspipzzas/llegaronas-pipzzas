@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FeedbackSection from '../components/site/FeedbackSection.astro';
+import { feedbackForm } from '../data/feedback';
+---
+
+<Layout title={`${feedbackForm.title} - ¡Llegaron las pipzzas!`} description={feedbackForm.description}>
+	<FeedbackSection />
+</Layout>

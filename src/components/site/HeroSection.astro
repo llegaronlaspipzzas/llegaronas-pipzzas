@@ -1,0 +1,34 @@
+---
+import { images, site } from '../../data/home';
+---
+
+<header id="inicio" class="relative flex h-screen items-end overflow-hidden pb-xl">
+	<div class="absolute inset-0 z-0">
+		<img
+			class="h-full w-full object-cover brightness-[0.6] contrast-[1.1]"
+			src={images[0].current}
+			alt={images[0].alt}
+			fetchpriority="high"
+		/>
+		<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+	</div>
+
+	<div class="relative z-10 mx-auto w-full max-w-7xl px-margin">
+		<div class="max-w-2xl">
+			<h1 class="font-headline text-display-lg text-glow">{site.name}</h1>
+			<p class="mt-md font-headline text-headline-md text-secondary-fixed-dim">{site.tagline}</p>
+			<div class="mt-lg flex flex-col gap-md sm:flex-row">
+				<a class="rounded-full bg-primary-container px-lg py-md text-center font-body font-bold text-on-primary-container transition-all hover:bg-secondary-container active:scale-95 hearth-glow" href="#menu">
+					Ver Menú
+				</a>
+				<a class="rounded-full border border-on-surface px-lg py-md text-center font-body font-bold text-on-surface transition-all hover:bg-on-surface/10 active:scale-95" href="#proceso">
+					Nuestro Proceso
+				</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="absolute bottom-md right-margin hidden animate-bounce md:block">
+		<span class="material-symbols-outlined text-4xl text-primary-container">expand_more</span>
+	</div>
+</header>

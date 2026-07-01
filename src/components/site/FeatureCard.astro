@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+
+const { icon, title, description } = Astro.props;
+---
+
+<article class="group rounded-2xl border border-surface-variant bg-surface-container p-lg transition-all hover:border-primary-container/30">
+	<div class="mb-md flex h-16 w-16 items-center justify-center rounded-full bg-surface-container-highest transition-colors group-hover:bg-primary-container">
+		<Icon name={icon} class="text-4xl text-primary transition-colors group-hover:text-on-primary-container" hidden />
+	</div>
+	<h3 class="mb-sm font-headline text-headline-md text-on-surface">{title}</h3>
+	<p class="text-on-surface-variant">{description}</p>
+</article>

@@ -1,0 +1,39 @@
+[
+	{
+		"name": "Margherita Regale",
+		"price": "$8.000",
+		"description": "Tomate San Marzano, mozzarella fior di latte, albahaca fresca, Grana Padano y AOVE.",
+		"category": "Clásica",
+		"tag": "Vegetariana",
+		"imageSrc": "/images/home/menu/margherita-regale.jpg",
+		"imageAlt": "Close-up artistic photograph of a classic Margherita pizza with vibrant red San Marzano tomato sauce, fresh bubbles of white mozzarella cheese, and bright green basil leaves.",
+		"badge": "POPULAR"
+	},
+	{
+		"name": "Diavola Infernal",
+		"price": "$8.000",
+		"description": "Salami picante, nduja artesanal, mozzarella, chile fresco y aceitunas Taggiasca.",
+		"category": "Picante",
+		"tag": "Especial",
+		"imageSrc": "/images/home/menu/diavola-infernal.jpg",
+		"imageAlt": "Gourmet Diavola pizza with spicy Italian salami, red chili flakes, and black olives."
+	},
+	{
+		"name": "4 Formaggi & Miele",
+		"price": "$8.000",
+		"description": "Gorgonzola DOP, provolone ahumado, fior di latte, pecorino, nueces y miel orgánica.",
+		"category": "Gourmet",
+		"tag": "Firma",
+		"imageSrc": "/images/home/menu/quattro-formaggi-miele.jpg",
+		"imageAlt": "A sophisticated Quattro Formaggi pizza featuring a blend of gorgonzola, mozzarella, fontina, and parmigiano."
+	},
+    {
+		"name": "4 quesos",
+		"price": "$8.000",
+		"description": "Gorgonzola DOP, provolone ahumado, fior di latte, pecorino, nueces y miel orgánica.",
+		"category": "Gourmet",
+		"tag": "Firma",
+		"imageSrc": "/images/home/menu/quattro-formaggi-miele.jpg",
+		"imageAlt": "A sophisticated Quattro Formaggi pizza featuring a blend of gorgonzola, mozzarella, fontina, and parmigiano."
+	}
+]

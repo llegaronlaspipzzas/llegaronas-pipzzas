@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HomeSections from '../components/site/HomeSections.astro';
+import { site } from '../data/home';
+---
+
+<Layout title={`${site.name} - Tradición Neapolitana`} description={site.description}>
+	<HomeSections />
+</Layout>

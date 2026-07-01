@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../../data/home';
+---
+
+<footer class="w-full border-t border-surface-variant bg-surface-container-lowest py-xl">
+	<div class="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-md px-margin md:flex-row">
+		<div class="flex flex-col items-center gap-xs md:items-start">
+			<div class="flex items-center gap-sm">
+				<Icon name="local_pizza" class="text-2xl text-primary" hidden />
+				<span class="font-headline text-headline-md text-primary">{site.name}</span>
+			</div>
+			<p class="text-sm text-on-surface-variant">Calle de la Tradición, 123. Nápoles, IT.</p>
+		</div>
+
+		<div class="flex flex-wrap justify-center gap-md font-body text-body-md">
+			<a class="text-on-surface-variant transition-all hover:text-secondary-container" href="#menu">Menú</a>
+			<a class="text-on-surface-variant transition-all hover:text-secondary-container" href="#proceso">Proceso</a>
+			<a class="text-on-surface-variant transition-all hover:text-secondary-container" href="#nosotros">Ubicación</a>
+			<a class="text-on-surface-variant transition-all hover:text-secondary-container" href="/feedback/">Feedback</a>
+			<a class="text-on-surface-variant transition-all hover:text-secondary-container" href="#">Contacto</a>
+		</div>
+
+		<div class="flex flex-col items-center gap-sm md:items-end">
+			<div class="flex gap-md">
+				<Icon name="public" class="cursor-pointer text-secondary transition-transform hover:scale-110" hidden />
+				<Icon name="photo_camera" class="cursor-pointer text-secondary transition-transform hover:scale-110" hidden />
+				<Icon name="mail" class="cursor-pointer text-secondary transition-transform hover:scale-110" hidden />
+			</div>
+			<span class="text-xs text-on-surface-variant">© 2024 {site.name} - Tradición Neapolitana</span>
+		</div>
+	</div>
+</footer>

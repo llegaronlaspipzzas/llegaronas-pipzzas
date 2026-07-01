@@ -1,0 +1,23 @@
+---
+import FeatureCard from './FeatureCard.astro';
+import { processFeatures } from '../../data/home';
+---
+
+<section id="proceso" class="relative overflow-hidden bg-surface-container-lowest py-xl">
+	<div class="grain-overlay absolute inset-0"></div>
+	<div class="relative z-10 mx-auto max-w-7xl px-margin">
+		<div class="mb-xl text-center">
+			<h2 class="font-headline text-headline-lg text-headline-lg-mobile text-primary md:text-headline-lg">Artesanal Hearth</h2>
+			<div class="mx-auto h-1 w-24 rounded-full bg-primary-container"></div>
+			<p class="mx-auto mt-md max-w-3xl text-body-lg text-on-surface-variant text-balance">
+				Respetamos el tiempo y el calor. Cada pizza es una obra maestra forjada en el fuego y la paciencia.
+			</p>
+		</div>
+
+		<div class="mt-xl grid grid-cols-1 gap-lg md:grid-cols-3">
+			{processFeatures.map((feature) => (
+				<FeatureCard icon={feature.icon} title={feature.title} description={feature.description} />
+			))}
+		</div>
+	</div>
+</section>

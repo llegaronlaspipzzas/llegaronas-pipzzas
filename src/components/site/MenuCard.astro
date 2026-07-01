@@ -1,0 +1,22 @@
+---
+const { item } = Astro.props;
+---
+
+<article data-category={item.category.toLowerCase()} class="group relative overflow-hidden rounded-2xl border border-surface-variant bg-surface-container-low transition-all hover:shadow-2xl">
+	<div class="relative h-64 overflow-hidden">
+		<img class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" src={item.imageSrc} alt={item.imageAlt} />
+		{item.badge ? <div class="absolute right-md top-md rounded bg-primary-container px-sm py-xs font-body font-bold text-on-primary-container">{item.badge}</div> : null}
+	</div>
+
+	<div class="p-lg">
+		<div class="mb-sm flex items-center justify-between gap-md">
+			<h3 class="font-headline text-headline-md text-on-surface">{item.name}</h3>
+			<span class="text-lg font-bold text-secondary">{item.price}</span>
+		</div>
+		<p class="mb-md text-body-md text-on-surface-variant">{item.description}</p>
+		<div class="flex flex-wrap gap-sm">
+			<span class="rounded border border-surface-variant px-sm py-1 text-xs uppercase tracking-widest text-on-surface-variant">{item.category}</span>
+			<span class="rounded border border-primary-fixed/30 px-sm py-1 text-xs uppercase tracking-widest text-primary-fixed">{item.tag}</span>
+		</div>
+	</div>
+</article>

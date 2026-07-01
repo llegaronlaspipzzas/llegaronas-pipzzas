@@ -1,0 +1,35 @@
+---
+import { images, storyStats } from '../../data/home';
+---
+
+<section id="nosotros" class="relative py-xl">
+	<div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-xl px-margin md:grid-cols-2">
+		<div class="order-2 md:order-1">
+			<h2 class="mb-md font-headline text-headline-lg text-primary-container">El Fuego es Nuestra Pasión</h2>
+			<p class="mb-md text-body-lg leading-relaxed text-on-surface-variant">
+				Nacimos de un viaje a las calles empedradas de Nápoles, donde el aroma de la leña quemándose y la masa fresca nos cambió para siempre. Trajimos no solo las recetas, sino el alma del ritual.
+			</p>
+			<p class="mb-lg border-l-4 border-primary-container py-sm pl-md text-body-lg italic text-on-surface">
+				"No es solo comida, es el calor de compartir una tradición que ha sobrevivido siglos."
+			</p>
+			<div class="flex items-center gap-md">
+				{storyStats.map((stat, index) => (
+					<>
+						<div class="text-center">
+							<span class="block text-3xl font-bold text-secondary">{stat.value}</span>
+							<span class="text-xs uppercase tracking-widest text-on-surface-variant">{stat.label}</span>
+						</div>
+						{index < storyStats.length - 1 ? <div class="h-10 w-px bg-surface-variant"></div> : null}
+					</>
+				))}
+			</div>
+		</div>
+
+		<div class="relative order-1 md:order-2">
+			<div class="aspect-square overflow-hidden rounded-2xl border-8 border-surface-container-high shadow-2xl rotate-3">
+				<img class="h-full w-full object-cover" src={images[1].current} alt={images[1].alt} />
+			</div>
+			<div class="absolute -bottom-lg -left-lg -z-10 h-48 w-48 rounded-full bg-primary-container/20 blur-3xl"></div>
+		</div>
+	</div>
+</section>

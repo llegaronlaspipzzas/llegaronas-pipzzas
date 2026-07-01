@@ -1,0 +1,12 @@
+---
+const { eyebrow, title, description, align = 'center' } = Astro.props;
+
+const alignClass = align === 'left' ? 'items-start text-left' : 'items-center text-center';
+---
+
+<div class={`mx-auto flex max-w-3xl flex-col gap-4 ${alignClass}`}>
+	{eyebrow ? <p class="font-body text-label-md uppercase tracking-[0.25em] text-secondary-fixed-dim">{eyebrow}</p> : null}
+	<h2 class="font-headline text-headline-lg text-primary">{title}</h2>
+	<div class="h-1 w-24 rounded-full bg-primary-container"></div>
+	{description ? <p class="text-body-lg text-on-surface-variant">{description}</p> : null}
+</div>

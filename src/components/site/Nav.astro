@@ -1,0 +1,105 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../../data/home';
+---
+
+<nav class="fixed inset-x-0 top-0 z-50 border-b border-surface-variant/40 bg-surface/90 backdrop-blur-md">
+	<div class="mx-auto flex w-full max-w-7xl items-center justify-between px-margin py-md">
+		<a href="#inicio" class="flex items-center gap-sm transition-transform active:scale-95">
+			<img src="/logo.png" alt="Logo de ¡Llegaron las pizzas!" class="h-20 w-20 object-contain" />
+			<span class="font-headline text-headline-md font-bold text-primary">{site.name}</span>
+		</a>
+
+		<div class="hidden items-center gap-lg md:flex">
+			{site.navLinks.map((link) => (
+				<a class="font-body font-bold text-on-surface transition-colors duration-300 hover:text-primary-container" href={link.href}>
+					{link.label}
+				</a>
+			))}
+			<a class="rounded-full bg-primary-container px-md py-xs font-body font-bold text-on-primary-container transition-transform hover:shadow-lg active:scale-95 hearth-glow" href="#menu">
+				RESERVAR
+			</a>
+		</div>
+
+		<button
+			type="button"
+			class="inline-flex items-center justify-center rounded-full border border-surface-variant/50 bg-surface-container-low p-2 text-primary transition-transform active:scale-95 md:hidden"
+			aria-controls="mobile-menu"
+			aria-expanded="false"
+			data-mobile-menu-toggle
+		>
+			<Icon name="menu" class="text-3xl" hidden />
+		</button>
+	</div>
+
+	<div
+		id="mobile-menu"
+		class="pointer-events-none absolute inset-x-0 top-full max-h-0 overflow-hidden border-b border-surface-variant/40 bg-surface/95 opacity-0 shadow-2xl transition-all duration-300 ease-out md:hidden"
+		data-mobile-menu-panel
+	>
+		<div class="mx-auto flex max-w-7xl flex-col gap-md px-margin py-lg">
+			{site.navLinks.map((link) => (
+				<a class="font-body text-body-lg font-bold text-on-surface transition-colors hover:text-primary-container" href={link.href} data-mobile-menu-link>
+					{link.label}
+				</a>
+			))}
+			<a class="mt-xs rounded-full bg-primary-container px-lg py-md text-center font-body font-bold text-on-primary-container transition-transform active:scale-95 hearth-glow" href="#menu" data-mobile-menu-link>
+				RESERVAR
+			</a>
+		</div>
+	</div>
+</nav>
+
+<script>
+	const mobileMenuToggle = document.querySelector('[data-mobile-menu-toggle]');
+	const mobileMenuPanel = document.querySelector('[data-mobile-menu-panel]');
+	const mobileMenuIcon = mobileMenuToggle?.querySelector('span');
+	const mobileMenuLinks = document.querySelectorAll('[data-mobile-menu-link]');
+
+	if (mobileMenuToggle && mobileMenuPanel && mobileMenuIcon) {
+		const setMobileMenuState = (isOpen: boolean) => {
+			mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+			mobileMenuPanel.classList.toggle('pointer-events-none', !isOpen);
+			mobileMenuPanel.classList.toggle('max-h-0', !isOpen);
+			mobileMenuPanel.classList.toggle('opacity-0', !isOpen);
+			mobileMenuPanel.classList.toggle('-translate-y-2', !isOpen);
+			mobileMenuPanel.classList.toggle('max-h-80', isOpen);
+			mobileMenuPanel.classList.toggle('opacity-100', isOpen);
+			mobileMenuPanel.classList.toggle('translate-y-0', isOpen);
+			mobileMenuPanel.classList.toggle('pointer-events-auto', isOpen);
+		};
+
+		const isMenuOpen = () => mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+
+		mobileMenuToggle.addEventListener('click', () => {
+			setMobileMenuState(!isMenuOpen());
+		});
+
+		mobileMenuLinks.forEach((link) => {
+			link.addEventListener('click', () => {
+				setMobileMenuState(false);
+			});
+		});
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape') {
+				setMobileMenuState(false);
+			}
+		});
+
+		document.addEventListener('click', (event) => {
+			const target = event.target;
+			if (!(target instanceof Node)) {
+				return;
+			}
+
+			if (!isMenuOpen()) {
+				return;
+			}
+
+			if (!mobileMenuToggle.contains(target) && !mobileMenuPanel.contains(target)) {
+				setMobileMenuState(false);
+			}
+		});
+	}
+</script>

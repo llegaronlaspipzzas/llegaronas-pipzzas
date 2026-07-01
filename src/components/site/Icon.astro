@@ -1,0 +1,7 @@
+---
+const { name, class: className = '', hidden = false } = Astro.props;
+---
+
+<span class:list={[ 'material-symbols-outlined', className ]} aria-hidden={hidden ? 'true' : undefined}>
+	{name}
+</span>

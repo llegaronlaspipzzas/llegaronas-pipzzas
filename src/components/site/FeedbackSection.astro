@@ -1,0 +1,117 @@
+---
+import { feedbackForm } from '../../data/feedback';
+---
+
+<section class="relative min-h-screen overflow-hidden bg-background py-xl">
+	<div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(242,116,5,0.16),_transparent_42%),linear-gradient(180deg,_rgba(14,14,14,0.96),_rgba(19,19,19,1))]"></div>
+	<div class="relative mx-auto flex min-h-screen max-w-4xl items-center px-margin">
+		<div class="w-full rounded-3xl border border-surface-variant/60 bg-surface-container-low/80 p-lg shadow-2xl backdrop-blur-md md:p-xl">
+			<div class="mb-lg">
+				<a class="inline-flex items-center gap-sm rounded-full border border-surface-variant px-md py-xs font-body text-sm font-bold text-on-surface transition-colors hover:bg-surface-container-high" href="/#menu">
+					Volver al menú
+				</a>
+			</div>
+
+			<div class="mb-lg text-center">
+				<p class="font-body text-label-md uppercase tracking-[0.25em] text-secondary-fixed-dim">Feedback</p>
+				<h1 class="mt-sm font-headline text-headline-lg text-primary">{feedbackForm.title}</h1>
+				<p class="mx-auto mt-md max-w-3xl text-body-lg text-on-surface-variant text-balance">{feedbackForm.description}</p>
+			</div>
+
+			<form class="space-y-lg" action={feedbackForm.action} method="POST" target="feedback-submit-target" data-feedback-form>
+				<label class="block space-y-sm">
+					<span class="font-body text-label-md uppercase tracking-[0.2em] text-on-surface-variant">Tu comentario</span>
+					<textarea
+						name={feedbackForm.fieldName}
+						required
+						rows="7"
+						maxlength="1000"
+						placeholder="Escribe aquí tu comentario, sugerencia o experiencia..."
+						class="min-h-48 w-full rounded-2xl border border-surface-variant bg-surface-container-low px-md py-md text-body-md text-on-surface outline-none transition-colors placeholder:text-on-surface-variant/70 focus:border-primary-container focus:ring-2 focus:ring-primary-container/30"
+					></textarea>
+				</label>
+
+				<div class="flex flex-col gap-md sm:flex-row sm:items-center sm:justify-between">
+					<p class="text-sm text-on-surface-variant">Tu mensaje será enviado al formulario de Google y luego a tu hoja de cálculo.</p>
+					<button type="submit" class="rounded-full bg-primary-container px-xl py-md font-body font-bold text-on-primary-container transition-transform hover:scale-105 active:scale-95 hearth-glow">
+						Enviar comentario
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<iframe name="feedback-submit-target" title="feedback submit target" class="hidden" data-feedback-iframe></iframe>
+
+	<div class="pointer-events-none fixed inset-0 z-50 hidden items-center justify-center bg-black/70 px-4 py-6 opacity-0 transition-opacity duration-300" data-feedback-modal aria-hidden="true">
+		<div class="w-full max-w-3xl rounded-[2rem] border border-surface-variant bg-surface-container p-6 shadow-2xl md:p-8">
+			<div class="grid gap-6 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
+				<div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary-container/20 text-3xl text-primary-container">✓</div>
+				<div class="min-w-0 text-center md:text-left">
+					<p class="font-body text-label-md uppercase tracking-[0.22em] text-secondary-fixed-dim">Feedback enviado</p>
+					<h2 class="mt-2 font-headline text-headline-md text-on-surface md:text-headline-lg">Gracias por tu comentario</h2>
+					<p class="mt-4 w-full max-w-none text-body-lg leading-relaxed text-on-surface-variant">Gracias a ese comentario mejoraremos la experiencia de ¡Llegaron las pipzzas!</p>
+
+					<div class="mt-6 flex justify-center md:justify-start">
+						<button type="button" class="rounded-full bg-primary-container px-xl py-md font-body font-bold text-on-primary-container transition-transform hover:scale-105 active:scale-95 hearth-glow" data-feedback-modal-close>
+							Cerrar
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const form = document.querySelector('[data-feedback-form]');
+	const targetFrame = document.querySelector('[data-feedback-iframe]');
+	const modal = document.querySelector('[data-feedback-modal]');
+	const closeButton = document.querySelector('[data-feedback-modal-close]');
+	let submitted = false;
+	let redirectAfterClose = false;
+
+	const openModal = () => {
+		if (!(modal instanceof HTMLElement)) return;
+		modal.classList.remove('hidden', 'pointer-events-none', 'opacity-0');
+		modal.classList.add('flex', 'pointer-events-auto', 'opacity-100');
+		modal.setAttribute('aria-hidden', 'false');
+	};
+
+	const closeModal = () => {
+		if (!(modal instanceof HTMLElement)) return;
+		modal.classList.add('hidden', 'pointer-events-none', 'opacity-0');
+		modal.classList.remove('flex', 'pointer-events-auto', 'opacity-100');
+		modal.setAttribute('aria-hidden', 'true');
+		if (redirectAfterClose) {
+			redirectAfterClose = false;
+			window.location.assign('/');
+		}
+	};
+
+	if (form instanceof HTMLFormElement && targetFrame instanceof HTMLIFrameElement && modal instanceof HTMLElement) {
+		targetFrame.addEventListener('load', () => {
+			if (!submitted) return;
+			submitted = false;
+			form.reset();
+		});
+
+		form.addEventListener('submit', () => {
+			submitted = true;
+			redirectAfterClose = true;
+			openModal();
+		});
+	}
+
+	if (closeButton instanceof HTMLButtonElement) {
+		closeButton.addEventListener('click', closeModal);
+	}
+
+	if (modal instanceof HTMLElement) {
+		modal.addEventListener('click', (event) => {
+			if (event.target === modal) {
+				closeModal();
+			}
+		});
+	}
+</script>
