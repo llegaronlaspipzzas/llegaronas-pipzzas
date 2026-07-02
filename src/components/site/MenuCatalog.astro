@@ -1,0 +1,83 @@
+---
+import menuData from '../../data/menu.json';
+---
+
+<section class="relative min-h-screen overflow-hidden bg-background py-xl">
+    <!-- Efecto de fondo idéntico al de Feedback -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(242,116,5,0.16),_transparent_42%),linear-gradient(180deg,_rgba(14,14,14,0.96),_rgba(19,19,19,1))]"></div>
+    
+    <div class="relative mx-auto min-h-screen max-w-5xl px-margin pt-xl">
+        
+        <!-- Encabezado de la página -->
+        <div class="mb-lg text-center">
+            <p class="font-body text-label-md uppercase tracking-[0.25em] text-secondary-fixed-dim">Nuestra Carta</p>
+            <h1 class="mt-sm font-headline text-headline-lg text-primary">Menú Completo</h1>
+            <p class="mx-auto mt-md max-w-2xl text-body-lg text-on-surface-variant text-balance">
+                Ingredientes seleccionados, masas artesanales y el auténtico sabor que nos caracteriza.
+            </p>
+        </div>
+
+        <!-- Contenedor Glassmorphism -->
+        <div class="w-full rounded-3xl border border-surface-variant/60 bg-surface-container-low/80 p-lg shadow-2xl backdrop-blur-md md:p-xl">
+            
+            <!-- Lista Premium -->
+            <div class="flex flex-col">
+                {menuData.map((item, index) => (
+                    <article class={`group flex flex-col items-start gap-4 py-6 transition-colors sm:flex-row sm:items-center ${index !== menuData.length - 1 ? 'border-b border-surface-variant/40' : ''}`}>
+                        
+                        <!-- Miniatura redonda -->
+                        <div class="h-24 w-24 shrink-0 overflow-hidden rounded-full border border-surface-variant/50 shadow-inner">
+                            <img 
+                                src={item.imageSrc} 
+                                alt={item.imageAlt} 
+                                class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                                loading="lazy" 
+                            />
+                        </div>
+
+                        <!-- Info del Producto -->
+                        <div class="flex-1 space-y-2">
+                            <div class="flex items-center gap-3">
+                                <h3 class="font-headline text-xl text-on-surface md:text-2xl">{item.name}</h3>
+                                {item.badge && (
+                                    <span class="rounded-full bg-primary-container/20 border border-primary-container/30 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-container">
+                                        {item.badge}
+                                    </span>
+                                )}
+                            </div>
+                            
+                            <p class="text-body-md text-on-surface-variant line-clamp-2 md:line-clamp-none">
+                                {item.description}
+                            </p>
+                            
+                            <!-- Tags y Categoría -->
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <span class="text-xs font-medium uppercase tracking-wider text-secondary-fixed-dim">
+                                    {item.category}
+                                </span>
+                                <span class="text-xs font-medium text-surface-variant-dim opacity-50">•</span>
+                                <span class="text-xs font-medium text-secondary-fixed-dim">
+                                    {item.tag}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Precio -->
+                        <div class="mt-2 shrink-0 sm:mt-0 sm:pl-4">
+                            <span class="font-headline text-2xl font-bold text-primary md:text-3xl transition-colors group-hover:text-primary-container">
+                                {item.price}
+                            </span>
+                        </div>
+                    </article>
+                ))}
+            </div>
+
+        </div>
+        
+        <div class="mt-xl pb-xl text-center">
+            <a class="inline-flex items-center gap-sm rounded-full border border-surface-variant px-md py-xs font-body text-sm font-bold text-on-surface transition-colors hover:bg-surface-container-high" href="/">
+                ← Volver al inicio
+            </a>
+        </div>
+    </div>
+</section>

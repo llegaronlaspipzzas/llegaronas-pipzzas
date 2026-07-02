@@ -1,39 +1,48 @@
 [
 	{
-		"name": "Margherita Regale",
+		"name": "Pepperoni",
 		"price": "$8.000",
-		"description": "Tomate San Marzano, mozzarella fior di latte, albahaca fresca, Grana Padano y AOVE.",
-		"category": "Clásica",
-		"tag": "Vegetariana",
-		"imageSrc": "/images/home/menu/margherita-regale.jpg",
-		"imageAlt": "Close-up artistic photograph of a classic Margherita pizza with vibrant red San Marzano tomato sauce, fresh bubbles of white mozzarella cheese, and bright green basil leaves.",
+		"description": "Queso Chanco, Jamón, Pepperoni y Oregano",
+		"category": "Carnívora",
+		"tag": "Amantes de la Carne",
+		"imageSrc": "/images/home/menu/Pepperoni.jpg",
+		"imageAlt": "Pepperoni",
 		"badge": "POPULAR"
 	},
 	{
-		"name": "Diavola Infernal",
+		"name": "Napolitana ",
 		"price": "$8.000",
-		"description": "Salami picante, nduja artesanal, mozzarella, chile fresco y aceitunas Taggiasca.",
-		"category": "Picante",
-		"tag": "Especial",
-		"imageSrc": "/images/home/menu/diavola-infernal.jpg",
-		"imageAlt": "Gourmet Diavola pizza with spicy Italian salami, red chili flakes, and black olives."
+		"description": "Queso Chanco, Tomate y Aceitunas",
+		"category": "Vegetarianas",
+		"tag": "Amantes de las verduras",
+		"imageSrc": "/images/home/menu/napolitana.jpg",
+		"imageAlt": "Napolitana"
 	},
 	{
-		"name": "4 Formaggi & Miele",
+		"name": "Choclo cebolla",
 		"price": "$8.000",
-		"description": "Gorgonzola DOP, provolone ahumado, fior di latte, pecorino, nueces y miel orgánica.",
-		"category": "Gourmet",
-		"tag": "Firma",
-		"imageSrc": "/images/home/menu/quattro-formaggi-miele.jpg",
-		"imageAlt": "A sophisticated Quattro Formaggi pizza featuring a blend of gorgonzola, mozzarella, fontina, and parmigiano."
+		"description": "Queso Chanco, Choclo y Cebolla",
+		"category": "Vegetarianas",
+		"tag": "Amantes de las verduras",
+		"imageSrc": "/images/home/menu/Choclo-cebolla.jpg",
+		"imageAlt": "Choclo cebolla"
 	},
-    {
-		"name": "4 quesos",
+	{
+		"name": "Jamón champiñon",
 		"price": "$8.000",
-		"description": "Gorgonzola DOP, provolone ahumado, fior di latte, pecorino, nueces y miel orgánica.",
-		"category": "Gourmet",
-		"tag": "Firma",
-		"imageSrc": "/images/home/menu/quattro-formaggi-miele.jpg",
-		"imageAlt": "A sophisticated Quattro Formaggi pizza featuring a blend of gorgonzola, mozzarella, fontina, and parmigiano."
+		"description": "Queso Chanco, Jamón y Champiñones",
+		"category": "Carnívora",
+		"tag": "Una mezcla de verduras y carne",
+		"imageSrc": "/images/home/menu/Jamón-champiñon.jpg",
+		"imageAlt": "Jamón champiñon"
+	},
+	{
+		"name": "Carnes",
+		"price": "$10.000",
+		"description": "Queso Chanco, Peperoni, Jamón y Carne",
+		"category": "Carnívora",
+		"tag": "Una mezcla de verduras y carne",
+		"imageSrc": "/images/home/menu/Carnes.jpg",
+		"imageAlt": "Carnes"
 	}
 ]
